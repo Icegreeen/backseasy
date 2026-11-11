@@ -55,7 +55,7 @@ export default function GeneratorsSection() {
           Make your own
         </h2>
         <p className="text-body text-white/60 max-w-[460px]">
-          {GENERATORS.length} generators. Tweak the sliders, watch it change, copy the code.
+          A free CSS background generator, {GENERATORS.length} ways. Tweak the sliders, watch it change, copy the code.
         </p>
       </div>
 

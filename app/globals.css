@@ -133,3 +133,46 @@ html {
   .starfield i { animation: none; }
   .starfield .shoot { display: none; }
 }
+
+/* Grevidy CTA (variante B2): demo digitando no launcher */
+@keyframes grvType { 0%,8% { width: 0 } 40%,85% { width: 6ch } 100% { width: 0 } }
+@keyframes grvCaret { 50% { opacity: 0 } }
+@keyframes grvResults { 0%,35% { opacity: 0; transform: translateY(4px) } 48%,85% { opacity: 1; transform: none } 100% { opacity: 0 } }
+@keyframes grvKeys { 0%,4% { transform: translateY(0) } 7% { transform: translateY(3px) } 10%,100% { transform: translateY(0) } }
+.grv-type { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 6ch; animation: grvType 7s steps(6, end) infinite; }
+.grv-caret { display: inline-block; width: 1px; height: 1.1em; margin-left: 2px; vertical-align: -2px; background: #ff9d2e; animation: grvCaret 1s steps(1) infinite; }
+.grv-results { animation: grvResults 7s ease infinite; }
+.grv-keys { animation: grvKeys 7s ease infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .grv-type, .grv-caret, .grv-results, .grv-keys { animation: none; }
+}
+
+/* Grevidy CTA (variante B): launcher animado, só roda quando visível */
+.grvb *, .grvb { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: ease; animation-play-state: paused; }
+.grvb.is-playing, .grvb.is-playing * { animation-play-state: running; }
+@keyframes grvbKeys { 0%,8% { transform: none; border-color: rgba(255,255,255,.2) } 11%,15% { transform: translateY(3px); border-color: #22d6c6; box-shadow: 0 0 18px rgba(34,214,198,.45) } 19%,100% { transform: none; border-color: rgba(255,255,255,.2); box-shadow: none } }
+@keyframes grvbPanel { 0%,10% { opacity: .3; transform: scale(.96) translateY(6px) } 18%,92% { opacity: 1; transform: none } 100% { opacity: .3; transform: scale(.96) translateY(6px) } }
+@keyframes grvbPh { 0%,26% { opacity: 1 } 28%,100% { opacity: 0 } }
+@keyframes grvbTyped { 0%,26% { opacity: 0 } 28%,92% { opacity: 1 } 96%,100% { opacity: 0 } }
+@keyframes grvbType { 0%,28% { width: 0 } 44%,100% { width: 6ch } }
+@keyframes grvbResults { 0%,44% { opacity: 0; transform: translateY(4px) } 52%,92% { opacity: 1; transform: none } 100% { opacity: 0 } }
+@keyframes grvbRow1 { 0%,50% { background: transparent; color: rgba(255,255,255,.6) } 54%,66% { background: rgba(34,214,198,.12); color: #fff } 70%,100% { background: transparent; color: rgba(255,255,255,.6) } }
+@keyframes grvbRow2 { 0%,66% { background: transparent; color: rgba(255,255,255,.6) } 70%,80% { background: rgba(34,214,198,.12); color: #fff } 84%,100% { background: transparent; color: rgba(255,255,255,.6) } }
+@keyframes grvbRow3 { 0%,80% { background: transparent; color: rgba(255,255,255,.6) } 84%,94% { background: rgba(34,214,198,.12); color: #fff } 98%,100% { background: transparent; color: rgba(255,255,255,.6) } }
+.grvb-keys kbd { animation-name: grvbKeys; }
+.grvb-panel { animation-name: grvbPanel; }
+.grvb-ph { display: inline-block; animation-name: grvbPh; }
+.grvb-typed { animation-name: grvbTyped; white-space: nowrap; }
+.grvb-type { display: inline-block; overflow: hidden; vertical-align: bottom; animation-name: grvbType; animation-timing-function: steps(6, end); }
+.grvb-results { animation-name: grvbResults; }
+.grvb-row { color: rgba(255,255,255,.6); }
+.grvb-row-1 { animation-name: grvbRow1; }
+.grvb-row-2 { animation-name: grvbRow2; }
+.grvb-row-3 { animation-name: grvbRow3; }
+.grvb .grv-caret, .grvb-typed .grv-caret { animation: grvCaret 1s steps(1) infinite; animation-play-state: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  .grvb, .grvb * { animation: none !important; }
+  .grvb-ph { display: none; }
+  .grvb-typed { position: static; opacity: 1; }
+  .grvb-row-1 { background: rgba(34,214,198,.12); color: #fff; }
+}

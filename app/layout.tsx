@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://backseasy.com"),
   title: {
     default: "Backseasy - Free Background Generator for Web Designers & Developers",
-    template: "%s | Backseasy - Background Generator"
+    template: "%s | Backseasy"
   },
   description: "Create stunning, customizable backgrounds for websites and apps instantly! Free CSS gradient generator, animated backgrounds, glassmorphism effects, and modern UI patterns. Perfect for designers and developers.",
   keywords: [

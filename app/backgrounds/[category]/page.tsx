@@ -98,6 +98,37 @@ export default function CategoryPage({ params }: { params: { category: string } 
           ))}
         </div>
 
+        {cat.slug === "animated" && (
+          <section className="mt-[70px] max-w-[760px]" aria-labelledby="animated-generator">
+            <h2 id="animated-generator" className={`${fraunces.className} text-[clamp(26px,3vw,38px)] tracking-[-0.03em] mb-16`}>
+              Animated CSS background generator
+            </h2>
+            <p className="text-[16px] leading-[1.7] text-white/65">
+              Looking for a free animated background generator? Every background above is a ready-made CSS animation: pick one,
+              copy the code and paste it into your site. Want to build your own? Use the generators to create a CSS background
+              animation by adjusting colors, speed and shapes, then copy the result as CSS or HTML.
+            </p>
+            <ul className="mt-16 flex flex-wrap gap-8">
+              {[
+                ["/black-hole/", "Black hole generator"],
+                ["/nebula-effect/", "Nebula spin generator"],
+                ["/particle-system/", "Particle system generator"],
+                ["/mesh-gradient/", "Mesh gradient generator"],
+                ["/glass-effect/", "Frosted glass generator"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex px-[16px] py-[8px] rounded-full border border-stroke-1 text-[13.5px] text-white/70 hover:text-white hover:border-white/25 duration-200"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mt-[90px] border-t border-stroke-1 pt-[32px]" aria-labelledby="more-types">
           <h2 id="more-types" className={`${fraunces.className} text-[clamp(26px,3vw,38px)] tracking-[-0.03em] mb-24`}>
             More types

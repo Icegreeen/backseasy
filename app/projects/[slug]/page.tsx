@@ -8,6 +8,8 @@ import Link from "next/link";
 import path from "path";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ProjectCard from "@/components/home/ProjectCard";
+import { CATEGORIES } from "@/components/home/data";
 
 const getProjectContent = (slug: string) => {
   const folder = "projects/";
@@ -49,8 +51,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const { title, type, image, date, author } = getProjectContent(params.slug);
   const description = `Free ${type} background for web design. Download and customize this ${title} background pattern for your projects. Created by ${author}.`;
   
+  const pageTitle = `${title} - Free ${type === "new" ? "animated" : type} Background`;
+
   return {
-    title: `${title} - Free ${type === "new" ? "animated" : type} Background`,
+    title: pageTitle,
     description,
     keywords: [
       `${type} background`,
@@ -65,7 +69,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       "gradient background"
     ],
     openGraph: {
-      title: `${title} - Free ${type} Background`,
+      title: pageTitle,
       description,
       url: `https://backseasy.com/projects/${params.slug}/`,
       siteName: "Backseasy",
@@ -82,7 +86,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} - Free ${type} Background`,
+      title: pageTitle,
       description,
       images: [image.startsWith('http') ? image : `https://backseasy.com${image}`],
     },
@@ -95,7 +99,14 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default function Project(props: any) {
   const slug = props.params.slug;
   const { content, image, date, author, type, title } = getProjectContent(slug);
-  
+
+  // Links internos: outros backgrounds do mesmo tipo (mais novos primeiro) + página da categoria
+  const category = CATEGORIES.find((c) => c.type === type);
+  const related = getProjectMetadata()
+    .filter((p) => p.type === type && p.slug !== slug)
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 6);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -184,6 +195,26 @@ export default function Project(props: any) {
         <article className="prose w-full prose-img:rounded-out prose-img:border prose-img:border-stroke-2 lg:prose-xl prose-h1:text-1 prose-h1:font-bold prose-h2:text-2 prose-h3:text-3 prose-p:text-text-1 prose-p:text-body prose-li:text-body prose-ul:text-body prose-p:font-normal prose-headings:w-full prose-headings:text-text-1 prose-a:text-brand-blue prose-a:font-normal prose-a:ease-out prose-a:transition-all prose-a:duration-150 hover:prose-a:text-brand-blue/80 prose-code:text-[#b3b3b3] prose-li:text-text-1 prose-ul:text-text-1 prose-blockquote:text-[#d3d3d3]">
           <Markdown>{content}</Markdown>
         </article>
+
+        {related.length > 0 && (
+          <section aria-labelledby="related-title" className="w-full">
+            <div className="flex flex-wrap items-baseline justify-between gap-12 mb-24">
+              <h2 id="related-title" className="text-3 font-medium">
+                More {category ? category.label.toLowerCase() : type} backgrounds
+              </h2>
+              {category && (
+                <Link href={`/backgrounds/${category.slug}`} className="text-body text-brand-blue hover:text-brand-blue/80">
+                  View all {category.title.toLowerCase()} →
+                </Link>
+              )}
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-16">
+              {related.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

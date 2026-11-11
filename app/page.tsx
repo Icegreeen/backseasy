@@ -4,11 +4,15 @@ import EditorialHero from "@/components/home/EditorialHero";
 import BackgroundIndex from "@/components/home/BackgroundIndex";
 import TrendingNow from "@/components/home/TrendingNow";
 import SupportCta from "@/components/home/SupportCta";
+import GrevidyCta from "@/components/home/GrevidyCta";
 import GeneratorsSection from "@/components/home/GeneratorsSection";
 import BrowseByType from "@/components/home/BrowseByType";
 import { CATEGORY_LABELS, CATEGORY_ORDER, TRENDING_SLUGS } from "@/components/home/data";
 
 export const metadata: Metadata = {
+  title: { absolute: "CSS Background Generator: Free Animated Backgrounds | Backseasy" },
+  description:
+    "Free CSS background generator for websites. Create animated backgrounds, gradients, glassmorphism and patterns, then copy the CSS or HTML code. No sign-up.",
   alternates: { canonical: "https://backseasy.com/" },
 };
 
@@ -69,10 +73,13 @@ export default function Home() {
 
       <EditorialHero total={allProjects.length} categories={categories.length} latest={allProjects.reduce((m, p) => (p.date > m ? p.date : m), "")} />
       <BackgroundIndex projects={allProjects} categories={categories} total={allProjects.length} />
+      <SupportCta />
       <GeneratorsSection />
       <BrowseByType projects={allProjects} />
       <TrendingNow projects={trending} />
-      <SupportCta />
+      {/* Teste: B (principal) e B2 (demo animada) do CTA do Grevidy, UTM diferente em cada */}
+      <GrevidyCta variant="b" />
+      {/* B2 oculto por enquanto: reative com <GrevidyCta variant="b2" /> (preview em /cta-preview) */}
     </>
   );
 }

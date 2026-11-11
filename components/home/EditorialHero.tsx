@@ -37,7 +37,7 @@ export default function EditorialHero({ total, categories, latest }: Props) {
         </div>
 
         <h1 className={`${fraunces.className} text-[clamp(52px,10.4vw,140px)] leading-[0.92] tracking-[-0.045em]`}>
-          <span className="sr-only">Backseasy: </span>
+          <span className="sr-only">Backseasy, free CSS background generator: </span>
           Backgrounds,
           <br />
           <i className="text-[#ff9d2e]">made easy.</i>

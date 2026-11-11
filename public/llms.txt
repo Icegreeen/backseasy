@@ -1,0 +1,25 @@
+# Backseasy
+
+> Backseasy is a free background generator and collection for web designers and developers. Copy-paste CSS, Tailwind and SVG backgrounds, plus interactive generators for glass, nebula, black hole, mesh gradient and particle effects. Free, open source.
+
+## Generators
+- [Frosted Glass Effect](https://backseasy.com/glass-effect/): glassmorphism background generator
+- [Black Hole Background](https://backseasy.com/black-hole/): animated black hole generator
+- [Nebula Spin Effect](https://backseasy.com/nebula-effect/): spinning nebula background
+- [Mesh Gradient](https://backseasy.com/mesh-gradient/): mesh gradient generator
+- [Particle System](https://backseasy.com/particle-system/): particle background generator
+- [Geometric Pattern](https://backseasy.com/geometric-pattern/): geometric pattern generator
+
+## Collection
+- [All backgrounds](https://backseasy.com/all_backgrounds/): the full free collection
+- [Animated CSS backgrounds](https://backseasy.com/backgrounds/animated/)
+- [Dark mode backgrounds](https://backseasy.com/backgrounds/dark-mode/)
+- [Light and minimal backgrounds](https://backseasy.com/backgrounds/light-minimal/)
+- [Geometric backgrounds](https://backseasy.com/backgrounds/geometric/)
+- [SVG backgrounds](https://backseasy.com/backgrounds/svg/)
+
+## Tutorials
+- [Blog](https://backseasy.com/blogs/): how to install Tailwind and use the backgrounds in Next.js and Vue
+
+## Usage
+Every background page includes the code to copy. All backgrounds are free.
