@@ -2,17 +2,17 @@ import getProjectMetadata from "@/components/projects/getProjectMetadata";
 import type { Metadata } from "next";
 import EditorialHero from "@/components/home/EditorialHero";
 import BackgroundIndex from "@/components/home/BackgroundIndex";
-import TrendingNow from "@/components/home/TrendingNow";
+import DarkShadersSection from "@/components/home/DarkShadersSection";
+import CollectionShelves from "@/components/home/CollectionShelves";
 import SupportCta from "@/components/home/SupportCta";
 import GrevidyCta from "@/components/home/GrevidyCta";
 import GeneratorsSection from "@/components/home/GeneratorsSection";
-import BrowseByType from "@/components/home/BrowseByType";
 import { CATEGORY_LABELS, CATEGORY_ORDER, TRENDING_SLUGS } from "@/components/home/data";
 
 export const metadata: Metadata = {
-  title: { absolute: "CSS Background Generator: Free Animated Backgrounds | Backseasy" },
+  title: { absolute: "CSS Background Generator: Free Animated Backgrounds & WebGL Shaders | Backseasy" },
   description:
-    "Free CSS background generator for websites. Create animated backgrounds, gradients, glassmorphism and patterns, then copy the CSS or HTML code. No sign-up.",
+    "Free CSS background generator and animated background maker. Copy 75+ CSS, Tailwind & SVG backgrounds plus 32 zero-dependency 60fps WebGL dark shaders and glassmorphism. No sign-up.",
   alternates: { canonical: "https://backseasy.com/" },
 };
 
@@ -31,11 +31,19 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "Backseasy",
-    "description": "Free background generator for web designers and developers. Create stunning, customizable backgrounds with CSS gradients, animations, and modern UI patterns.",
+    "description": "Free WebGL shader and CSS background generator for web designers and developers. 32 zero-dependency 60fps GLSL dark shaders, animated black hole, glassmorphism and 75+ copy-ready backgrounds.",
     "url": "https://backseasy.com/",
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Any (web browser)",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "32 zero-dependency 60fps WebGL & Canvas 2D dark shaders",
+      "Standalone React/Next.js + Tailwind code export (no Three.js)",
+      "Animated Gargantua Black Hole background customizer",
+      "Frosted Glass glassmorphism CSS generator",
+      "Nebula Spin animated background generator",
+      "75+ free copy-paste CSS, Tailwind and SVG backgrounds"
+    ],
     "creator": { "@type": "Person", "name": "Flavio Aquila", "url": "https://github.com/Icegreeen" },
     "publisher": { "@type": "Organization", "name": "Backseasy", "url": "https://backseasy.com/", "logo": "https://backseasy.com/logo.png" },
     "inLanguage": "en-US",
@@ -72,14 +80,13 @@ export default function Home() {
       />
 
       <EditorialHero total={allProjects.length} categories={categories.length} latest={allProjects.reduce((m, p) => (p.date > m ? p.date : m), "")} />
-      <BackgroundIndex projects={allProjects} categories={categories} total={allProjects.length} />
-      <SupportCta />
+      <BackgroundIndex projects={allProjects} total={allProjects.length} />
+      <GrevidyCta variant="ribbon" />
+      <DarkShadersSection />
+      <CollectionShelves projects={allProjects} categories={categories} total={allProjects.length} />
+      {/*SupportCta */}
       <GeneratorsSection />
-      <BrowseByType projects={allProjects} />
-      <TrendingNow projects={trending} />
-      {/* Teste: B (principal) e B2 (demo animada) do CTA do Grevidy, UTM diferente em cada */}
-      <GrevidyCta variant="b" />
-      {/* B2 oculto por enquanto: reative com <GrevidyCta variant="b2" /> (preview em /cta-preview) */}
+      <GrevidyCta variant="interactive" />
     </>
   );
 }

@@ -50,6 +50,35 @@ const nextConfig = {
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+  redirects: async () => {
+    return [
+      {
+        source: '/particle-system',
+        destination: '/dark-shaders/',
+        permanent: true,
+      },
+      {
+        source: '/particle-system/',
+        destination: '/dark-shaders/',
+        permanent: true,
+      },
+      {
+        source: '/mesh-gradient',
+        destination: '/dark-shaders/',
+        permanent: true,
+      },
+      {
+        source: '/mesh-gradient/',
+        destination: '/dark-shaders/',
+        permanent: true,
+      },
+      {
+        source: '/sitemap-index.xml',
+        destination: '/sitemap.xml',
+        permanent: true,
+      },
+    ];
+  },
   headers: async () => {
     return [
       {

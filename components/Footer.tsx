@@ -2,8 +2,8 @@ import Link from "next/link";
 
 const LINKS = [
   { text: "All backgrounds", href: "/all_backgrounds/" },
-  { text: "Mesh Gradient", href: "/mesh-gradient" },
-  { text: "Particle System", href: "/particle-system" },
+  { text: "Dark Shaders", href: "/dark-shaders" },
+  { text: "Gargantua Black Hole", href: "/gargantua-black-hole" },
   { text: "Black Hole", href: "/black-hole" },
   { text: "Glass Effect", href: "/glass-effect" },
   { text: "Nebula Effect", href: "/nebula-effect" },

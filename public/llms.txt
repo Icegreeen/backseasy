@@ -1,25 +1,27 @@
 # Backseasy
 
-> Backseasy is a free background generator and collection for web designers and developers. Copy-paste CSS, Tailwind and SVG backgrounds, plus interactive generators for glass, nebula, black hole, mesh gradient and particle effects. Free, open source.
+> Backseasy is a free, open-source WebGL shader and CSS background generator for web designers and developers. Customize 32 zero-dependency 60fps WebGL/GLSL & Canvas 2D dark shaders, an animated Gargantua Black Hole background, glassmorphism, nebula spin, and 75+ copy-paste CSS, Tailwind and SVG backgrounds. No sign-up required.
 
-## Generators
-- [Frosted Glass Effect](https://backseasy.com/glass-effect/): glassmorphism background generator
-- [Black Hole Background](https://backseasy.com/black-hole/): animated black hole generator
-- [Nebula Spin Effect](https://backseasy.com/nebula-effect/): spinning nebula background
-- [Mesh Gradient](https://backseasy.com/mesh-gradient/): mesh gradient generator
-- [Particle System](https://backseasy.com/particle-system/): particle background generator
-- [Geometric Pattern](https://backseasy.com/geometric-pattern/): geometric pattern generator
+## Interactive Studios & Generators
+- [Dark Shaders Studio (32 Shaders)](https://backseasy.com/dark-shaders/): 32 ultra-dark, zero-dependency 60fps WebGL/GLSL & Canvas 2D backgrounds (Light Slit, Eclipse, Orbital Ring, Fluted Glass, Liquid Silk, Volumetric Rays, 3D Waves, Aurora Curtain, Horizon Grid, Obsidian Caustics, Gravitational Lens, Ferrofluid Chrome, Monochrome Prism, Mirror Horizon, Hero Crown, Anamorphic Flare, Brushed Titanium, Pulsar Jet, Silk Moiré & more) with live uniform controls and standalone React/Next.js + Tailwind export (no Three.js)
+- [Gargantua Black Hole](https://backseasy.com/gargantua-black-hole/): Backseasy's signature animated black hole video background with live hue shift, glow, tilt, speed controls, WebM download, and React/HTML export
+- [Frosted Glass Effect](https://backseasy.com/glass-effect/): glassmorphism background generator with live blur, opacity, saturation, tint and granulated noise
+- [Nebula Spin Effect](https://backseasy.com/nebula-effect/): spinning animated nebula background generator with custom colors, blur and speed
+- [Geometric Pattern](https://backseasy.com/geometric-pattern/): geometric pattern background generator
 
-## Collection
-- [All backgrounds](https://backseasy.com/all_backgrounds/): the full free collection
+## Background Collection
+- [All backgrounds](https://backseasy.com/all_backgrounds/): the full free collection (75+ backgrounds)
+- [New animated backgrounds](https://backseasy.com/backgrounds/new/)
 - [Animated CSS backgrounds](https://backseasy.com/backgrounds/animated/)
+- [Atmospheric backgrounds](https://backseasy.com/backgrounds/atmosphere/)
 - [Dark mode backgrounds](https://backseasy.com/backgrounds/dark-mode/)
 - [Light and minimal backgrounds](https://backseasy.com/backgrounds/light-minimal/)
 - [Geometric backgrounds](https://backseasy.com/backgrounds/geometric/)
+- [Sky & nature backgrounds](https://backseasy.com/backgrounds/sky-nature/)
 - [SVG backgrounds](https://backseasy.com/backgrounds/svg/)
 
 ## Tutorials
-- [Blog](https://backseasy.com/blogs/): how to install Tailwind and use the backgrounds in Next.js and Vue
+- [Blog](https://backseasy.com/blogs/): guides on Tailwind CSS, Next.js, React and Vue backgrounds
 
 ## Usage
-Every background page includes the code to copy. All backgrounds are free.
+Every shader and background exports clean, copy-paste code (React/Next.js, Tailwind, CSS or HTML) with zero external dependencies. 100% free and open source (https://github.com/Icegreeen/backseasy).

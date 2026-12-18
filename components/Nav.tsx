@@ -7,8 +7,8 @@ import { HiBars3, HiXMark } from "react-icons/hi2";
 
 const navItems = [
   { text: "Backgrounds", link: "/all_backgrounds" },
-  { text: "Generators", link: "/#generators" },
-  { text: "Black Hole", link: "/black-hole" },
+  { text: "Dark Shaders", link: "/dark-shaders" },
+  { text: "Gargantua", link: "/gargantua-black-hole" },
   { text: "Glass Effect", link: "/glass-effect" },
   { text: "Nebula Effect", link: "/nebula-effect" },
 ];

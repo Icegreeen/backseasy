@@ -3,6 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import type { MetadataRoute } from "next";
 import { CATEGORIES } from "@/components/home/data";
+import { DARK_SHADER_ITEMS } from "@/app/components/DarkShaders/shaders";
 
 const BASE = "https://backseasy.com";
 const PROJECT_FOLDERS = ["butterfly", "black", "square", "sky", "white", "animated", "svg", "atmosphere", "objects", "new"];
@@ -24,7 +25,7 @@ const readEntries = (dir: string, urlPrefix: string): MetadataRoute.Sitemap => {
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "all_backgrounds", "glass-effect", "nebula-effect", "black-hole", "mesh-gradient", "particle-system", "geometric-pattern", "3d-background", "blogs"].map((p) => ({
+  const staticPages = ["", "all_backgrounds", "dark-shaders", "gargantua-black-hole", "glass-effect", "nebula-effect", "black-hole", "geometric-pattern", "3d-background", "blogs"].map((p) => ({
     url: p ? `${BASE}/${p}/` : `${BASE}/`,
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.9,
@@ -39,5 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...categories, ...projects, ...blogs];
+  const shaders = DARK_SHADER_ITEMS.map((s) => ({
+    url: `${BASE}/dark-shaders/${s.id}/`,
+    changeFrequency: "weekly" as const,
+    priority: 0.85,
+  }));
+
+  return [...staticPages, ...shaders, ...categories, ...projects, ...blogs];
 }

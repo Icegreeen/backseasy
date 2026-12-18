@@ -55,11 +55,9 @@ export interface Generator {
 }
 
 export const GENERATORS: Generator[] = [
+  { id: "gargantua", label: "Gargantua Black Hole", desc: "Backseasy's animated black hole video with live hue, glow and speed.", href: "/gargantua-black-hole/" },
   { id: "glass", label: "Frosted Glass", desc: "Mirror-effect glass panels with live blur and tint.", href: "/glass-effect/" },
-  { id: "blackhole", label: "Black Hole", desc: "An animated black hole you can recolor and speed up.", href: "/black-hole/" },
   { id: "nebula", label: "Nebula Spin", desc: "A spinning nebula with custom colors and rotation.", href: "/nebula-effect/" },
-  { id: "mesh", label: "Mesh Gradient", desc: "Multi-point mesh gradients with CSS output.", href: "/mesh-gradient/" },
-  { id: "particles", label: "Particle System", desc: "Stars, bubbles and fire as interactive particles.", href: "/particle-system/" },
 ];
 
 export const TECHNOLOGIES = ["CSS", "Tailwind", "Next.js", "React", "Vue"];

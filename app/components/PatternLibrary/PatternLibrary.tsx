@@ -23,17 +23,7 @@ const FrostedGlassGenerator = dynamic(() => import("../Gradient/FrostedGlassBack
   loading: () => null
 });
 
-const StableParticleSystem = dynamic(() => import("../BackgroundGenerators/ParticleSystem").then(mod => ({ default: mod.StableParticleSystem })), {
-  ssr: false,
-  loading: () => null
-});
-
-const SimpleMeshGradient = dynamic(() => import("../BackgroundGenerators/MeshGradient/SimpleMeshGradient"), {
-  ssr: false,
-  loading: () => null
-});
-
-type PatternCategory = 'blackhole' | 'nebula' | 'particle' | 'mesh' | 'gradient' | 'frosted';
+type PatternCategory = 'blackhole' | 'nebula' | 'gradient' | 'frosted';
 
 export default function PatternLibrary() {
   const [activeCategory, setActiveCategory] = useState<PatternCategory>('blackhole');
@@ -43,8 +33,6 @@ export default function PatternLibrary() {
   const categories = [
     { id: 'blackhole' as PatternCategory, label: 'Black Hole' },
     { id: 'nebula' as PatternCategory, label: 'Nebula' },
-    { id: 'particle' as PatternCategory, label: 'Particle System' },
-    { id: 'mesh' as PatternCategory, label: 'Mesh Gradient' },
     { id: 'gradient' as PatternCategory, label: 'Gradient' },
     { id: 'frosted' as PatternCategory, label: 'Frosted Glass' },
   ];
@@ -55,10 +43,6 @@ export default function PatternLibrary() {
         return <BlackHoleCustomizer />;
       case 'nebula':
         return <NebulaEffect /> ;
-      case 'particle':
-        return <StableParticleSystem />;
-      case 'mesh':
-        return <SimpleMeshGradient />;
       case 'gradient':
         return <BackgroundCustomizer />;
       case 'frosted':

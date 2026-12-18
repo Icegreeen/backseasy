@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import getProjectMetadata from "@/components/projects/getProjectMetadata";
 import ProjectCard from "@/components/home/ProjectCard";
+import GrevidyCta from "@/components/home/GrevidyCta";
 import { CATEGORIES } from "@/components/home/data";
-import { fraunces } from "@/components/home/fonts";
+import { fraunces, jetbrains } from "@/components/home/fonts";
 
 export const dynamicParams = false;
 
@@ -98,22 +99,54 @@ export default function CategoryPage({ params }: { params: { category: string } 
           ))}
         </div>
 
+        {/* Dark Shaders (32) + Gargantua Spotlight Banner */}
+        <div className="mt-[48px] flex flex-wrap items-center justify-between gap-16 rounded-24 border border-[#ff9d2e]/30 bg-[#ff9d2e]/[0.06] backdrop-blur-md px-24 py-[20px]">
+          <div className="max-w-[680px]">
+            <span className={`${jetbrains.className} inline-flex items-center gap-[8px] text-[11px] uppercase tracking-[0.12em] text-[#ff9d2e]`}>
+              <span className="h-[7px] w-[7px] rounded-full bg-[#ff9d2e]" />
+              New · Interactive WebGL Studio
+            </span>
+            <h2 className="mt-[6px] text-[20px] sm:text-[22px] font-medium tracking-[-0.02em] text-white">
+              Want 60fps interactive shaders? Try our 32 Dark Shaders Studio.
+            </h2>
+            <p className="mt-[4px] text-[13.5px] text-white/65">
+              Customize colors, speed, blur &amp; mouse reactivity live — export standalone React/Next.js + Tailwind code with zero Three.js.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-[10px]">
+            <Link
+              href="/dark-shaders/"
+              className="inline-flex items-center gap-[8px] h-[42px] px-[18px] rounded-full border border-[#ff9d2e]/60 bg-[#ff9d2e]/[0.16] text-[13.5px] font-medium text-white hover:bg-[#ff9d2e] hover:text-black transition-colors"
+            >
+              <span>Open 32 Dark Shaders</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
+              href="/gargantua-black-hole/"
+              className="inline-flex items-center gap-[6px] h-[42px] px-16 rounded-full border border-white/15 bg-black/45 text-[13px] text-white/80 hover:border-white/30 hover:text-white transition-colors"
+            >
+              Gargantua Black Hole ↗
+            </Link>
+          </div>
+        </div>
+
+        <GrevidyCta variant="ribbon" />
+
         {cat.slug === "animated" && (
           <section className="mt-[70px] max-w-[760px]" aria-labelledby="animated-generator">
             <h2 id="animated-generator" className={`${fraunces.className} text-[clamp(26px,3vw,38px)] tracking-[-0.03em] mb-16`}>
-              Animated CSS background generator
+              Animated CSS &amp; WebGL background generator
             </h2>
             <p className="text-[16px] leading-[1.7] text-white/65">
               Looking for a free animated background generator? Every background above is a ready-made CSS animation: pick one,
-              copy the code and paste it into your site. Want to build your own? Use the generators to create a CSS background
-              animation by adjusting colors, speed and shapes, then copy the result as CSS or HTML.
+              copy the code and paste it into your site. Want to build your own? Use our live studios to create a custom WebGL shader
+              or CSS background animation by adjusting colors, speed and glow, then copy the standalone React, Tailwind or CSS code.
             </p>
             <ul className="mt-16 flex flex-wrap gap-8">
               {[
-                ["/black-hole/", "Black hole generator"],
+                ["/dark-shaders/", "32 Dark Shaders Studio"],
+                ["/gargantua-black-hole/", "Gargantua Black Hole"],
                 ["/nebula-effect/", "Nebula spin generator"],
-                ["/particle-system/", "Particle system generator"],
-                ["/mesh-gradient/", "Mesh gradient generator"],
                 ["/glass-effect/", "Frosted glass generator"],
               ].map(([href, label]) => (
                 <li key={href}>
