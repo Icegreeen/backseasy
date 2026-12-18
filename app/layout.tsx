@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     description: "Customize 32 zero-dependency 60fps WebGL dark shaders, animated black hole, glassmorphism and 75+ free CSS & Tailwind backgrounds. Copy code instantly.",
     images: [
       {
-        url: "https://backseasy.com/seoBack.png",
+        url: "https://backseasy.com/backseasySEO.png",
         width: 1200,
         height: 630,
         alt: "Backseasy - Free WebGL Shader & CSS Background Generator",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     creator: "@FlavioAquila",
     title: "Backseasy - Free WebGL Shader & CSS Background Generator",
     description: "Customize 32 zero-dependency 60fps WebGL dark shaders, animated black hole, glassmorphism and 75+ free CSS & Tailwind backgrounds.",
-    images: ["https://backseasy.com/seoBack.png"],
+    images: ["https://backseasy.com/backseasySEO.png"],
   },
   robots: {
     index: true,

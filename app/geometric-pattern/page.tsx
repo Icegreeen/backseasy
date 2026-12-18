@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: 'https://backseasy.com/geometric-pattern/',
     images: [
       {
-        url: 'https://backseasy.com/seoBack.png',
+        url: 'https://backseasy.com/backseasySEO.png',
         width: 1200,
         height: 630,
         alt: 'Geometric Pattern Generator',
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Geometric Pattern Generator',
     description: 'Create dynamic geometric patterns with CSS. Generate animated patterns with customizable colors and movement.',
-    images: ['https://backseasy.com/seoBack.png'],
+    images: ['https://backseasy.com/backseasySEO.png'],
   },
   alternates: {
     canonical: 'https://backseasy.com/geometric-pattern/',

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     url: 'https://backseasy.com/3d-background/',
     images: [
       {
-        url: 'https://backseasy.com/seoBack.png',
+        url: 'https://backseasy.com/backseasySEO.png',
         width: 1200,
         height: 630,
         alt: '3D Background Generator',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: '3D Background Generator',
     description: 'Create stunning 3D backgrounds with CSS transforms. Generate rotating shapes with customizable colors and animations.',
-    images: ['https://backseasy.com/seoBack.png'],
+    images: ['https://backseasy.com/backseasySEO.png'],
   },
   alternates: {
     canonical: 'https://backseasy.com/3d-background/',
