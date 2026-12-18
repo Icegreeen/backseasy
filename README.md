@@ -1,5 +1,5 @@
 <p>
-   <img src="public/seoBack.png" alt='back' />
+   <img src="public/backseasySEO.png" alt='back' />
 </p>
 
 <h1 align="center">
